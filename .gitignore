@@ -27,3 +27,6 @@ dist/
 
 # macOS
 .DS_Store
+
+# Saved API responses
+data.jsonl

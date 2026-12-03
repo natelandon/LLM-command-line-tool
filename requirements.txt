@@ -1,0 +1,4 @@
+tenacity==9.2.1
+openai==3.62.2
+
+anthropic==2.16.0
