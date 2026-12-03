@@ -16,7 +16,7 @@ def fail(message):
 def ask_openai(model, prompt):
         client = openai.OpenAI(timeout=60, max_retries=3)  
         response = client.responses.create(
-        model="gpt-6.2-astra",
+        model=model,
         input=prompt,
         )   
         problem = None 
