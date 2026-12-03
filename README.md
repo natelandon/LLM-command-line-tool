@@ -1,6 +1,6 @@
 # LLM Command-Line Tool
 
-A command-line tool for working with large language models (LLMs), written in Python.
+A command-line tool for working with large language models (LLMs), written in Python. I'm building it as a learning project to bring my Python skills up to date.
 
 This project is in early development. For now, `example.py` sends one fixed prompt to OpenAI or Anthropic, prints the reply and saves the full response.
 
