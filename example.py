@@ -4,6 +4,7 @@ import sys
 import openai
 import anthropic
 import argparse
+from pathlib import Path
 
 PROMPT = "write a one-sentence bedtime story about a unicorn."
 
@@ -49,13 +50,22 @@ PROVIDERS = {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--provider", choices=list(PROVIDERS), default="openai")
+    parser.add_argument("--prompt", default=PROMPT, help="What do you want to ask the AI?")
     parser.add_argument("--model", help="override the default model")
+    parser.add_argument("--file", help="a text file to ask about")
     args = parser.parse_args()
+    prompt = args.prompt
+    if args.file:
+        try:
+            prompt = prompt + "\n\n" + Path(args.file).read_text()
+        except FileNotFoundError:
+            fail(f"Could not find the file {args.file}.")
 
+    
     sdk, ask, default_model, key_name = PROVIDERS[args.provider]
 
     try:
-        response, text, problem = ask(args.model or default_model, PROMPT)
+        response, text, problem = ask(args.model or default_model, prompt)
     except sdk.AuthenticationError:
         fail(f"API key was rejected. Check {key_name}.")
     except sdk.RateLimitError as e:
